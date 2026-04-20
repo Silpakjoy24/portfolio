@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Silpa | Aspiring Software Engineer Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text-main: #0f172a;
+            --text-secondary: #475569;
+            --accent: #2563eb;
+            --accent-soft: #eff6ff;
+            --border: #f1f5f9;
+            --shadow: 0 20px 40px -5px rgba(0, 0, 0, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- Glassmorphism Navigation --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1.2rem 10%; position: fixed; width: 100%; top: 0;
+            background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border); z-index: 1000;
+        }
+
+        .logo { font-weight: 800; font-size: 1.5rem; color: var(--text-main); text-decoration: none; letter-spacing: -1px; }
+
+        .nav-links a {
+            text-decoration: none; color: var(--text-secondary);
+            margin-left: 2rem; font-size: 0.95rem; font-weight: 600; transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--accent); }
+
+        /* --- Hero Section --- */
+        .hero {
+            min-height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; padding: 0 10%; max-width: 1400px; margin: 0 auto;
+        }
+
+        .hero span {
+            font-family: 'JetBrains Mono', monospace; color: var(--accent);
+            font-weight: 700; font-size: 0.9rem; margin-bottom: 1.5rem; display: block;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 5.5rem); font-weight: 800;
+            line-height: 1.1; letter-spacing: -2px; margin-bottom: 1.5rem;
+        }
+
+        .hero p { font-size: 1.25rem; color: var(--text-secondary); max-width: 600px; margin-bottom: 3rem; }
+
+        /* --- Buttons --- */
+        .btn {
+            background: var(--text-main); color: white; padding: 1.2rem 2.5rem;
+            border-radius: 8px; text-decoration: none; font-weight: 700;
+            transition: all 0.3s ease; display: inline-block;
+        }
+
+        .btn:hover { background: var(--accent); transform: translateY(-3px); box-shadow: 0 10px 20px rgba(37, 99, 235, 0.15); }
+
+        .btn-outline {
+            background: transparent; border: 2px solid var(--border); color: var(--text-main);
+        }
+
+        .btn-outline:hover { background: var(--light-gray); border-color: var(--text-main); transform: translateY(-3px); }
+
+        /* --- About Grid (Photo + Text) --- */
+        .about-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; align-items: center; }
+
+        .photo-frame {
+            width: 100%; aspect-ratio: 4/5; background: var(--accent-soft);
+            border-radius: 20px; overflow: hidden; border: 1px solid var(--border);
+        }
+
+        .photo-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .photo-frame:hover img { transform: scale(1.05); }
+
+        /* --- The "Case Study" Project Layout --- */
+        .project-card {
+            background: white; border-radius: 24px; border: 1px solid var(--border);
+            overflow: hidden; margin-bottom: 4rem; display: grid;
+            grid-template-columns: 1.2fr 1fr; transition: all 0.4s ease;
+        }
+
+        .project-card:hover { box-shadow: var(--shadow); border-color: rgba(37, 99, 235, 0.3); }
+
+        .project-img {
+            background: var(--accent-soft); overflow: hidden; border-right: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: center; padding: 2rem;
+        }
+
+        .project-img img {
+            width: 100%; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-img img { transform: translateY(-8px); }
+
+        .project-info { padding: 3.5rem; display: flex; flex-direction: column; justify-content: center; }
+
+        .tech-badge {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;
+            background: #f8fafc; color: var(--text-main); border: 1px solid var(--border);
+            padding: 6px 14px; border-radius: 20px; margin-right: 8px; margin-bottom: 8px; display: inline-block; font-weight: 600;
+        }
+
+        /* --- Utility & Layout --- */
+        section { padding: 120px 10%; max-width: 1400px; margin: 0 auto; }
+        .section-tag { font-family: 'JetBrains Mono', monospace; color: var(--accent); font-size: 0.9rem; margin-bottom: 1rem; display: block; text-transform: uppercase;}
+        .section-title { font-size: 2.5rem; font-weight: 800; margin-bottom: 3rem; }
+
+        @media (max-width: 992px) {
+            .about-grid, .project-card { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 3.5rem; }
+            .nav-links { display: none; }
+            section { padding: 80px 5%; }
+        }
+
+        .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.skill-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    transition: 0.3s;
+}
+
+.skill-card:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-5px);
+}
+
+.skill-card h3 {
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.skill-card p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+@media (max-width: 992px) {
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+}
+        .contact-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.contact-info p {
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.contact-info i {
+    color: var(--accent);
+    font-size: 1.2rem;
+}
+
+.contact-info a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.contact-info a:hover {
+    color: var(--accent);
+}
+
+.scroll-gallery {
+    height: 320px;              /* visible window */
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: #fff;
+}
+
+/* Hide scrollbar (clean UI) */
+.scroll-gallery::-webkit-scrollbar {
+    width: 0px;
+}
+
+.scroll-gallery img {
+    width: 100%;
+    height: 320px;              /* same as container */
+    object-fit: cover;
+
+    scroll-snap-align: start;
+    flex-shrink: 0;
+
+    border-bottom: 1px solid var(--border);
+}
+
+/* optional smooth feel */
+.scroll-gallery {
+    scroll-behavior: smooth;
+}
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">SILPA K JOY.</a>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#projects">Work</a>
+            <a href="#skills">Skills</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div data-aos="fade-up">
+            <span>AVAILABLE FOR OPPORTUNITIES</span>
+            <h1>Digital Builder & <br>BCA Graduate | <br> Entry-Level Software Developer <span style="color:var(--accent)">Developer.</span></h1>
+<p>I am a BCA graduate specializing in web development, with a strong focus on building responsive, user-friendly applications. I enjoy solving real-world problems through clean code and continuously improving my technical skills.</p>            <div style="display: flex; gap: 1rem;">
+                <a href="#projects" class="btn">View Projects</a>
+                <a href="silpa-resume.pdf" class="btn btn-outline" download>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    Download CV
+                </a>
+                <a href="#contact" class="btn btn-outline">Contact Me</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="about">
+        <div class="about-grid">
+            <div class="photo-frame" data-aos="zoom-in">
+                <img src="images/silpa-k-joy.jpeg" alt="Silpa K Joy - Software Engineer and BCA Graduate">
+            </div>
+            <div data-aos="fade-left">
+                <span class="section-tag">// Who I am</span>
+                <h2 class="section-title">Code with Purpose.</h2>
+                <p style="color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 2rem;">
+<p>I am a Bachelor of Computer Applications (BCA) graduate from the <strong>College of Applied Science Thamarassery</strong>, focused on developing web applications and strengthening my skills in both frontend and backend technologies and continuously improving my development skills.</p>                <div id="exposure" class="timeline">
+                    <span class="section-tag" style="margin-bottom: 2rem;">// Professional Exposure</span>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">NOV 2025</div>
+                        <div class="timeline-title">Industrial Exposure Training</div>
+                        <div class="timeline-org">Bridgeon Solutions, Kozhikode</div>
+                        <p style="font-size: 0.9rem; color: var(--text-secondary);">Gained insights into professional software development lifecycles, industry-standard coding practices, and team collaboration frameworks.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">2025 - 2026</div>
+                        <div class="timeline-title">Lead Full-Stack Developer (Academic)</div>
+                        <div class="timeline-org">College of Applied Science Thamarassery</div>
+                        <p style="font-size: 0.9rem; color: var(--text-secondary);">Spearheaded the development of "CyberVeil," an AI-driven security platform, managing both database architecture and UI design.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <span class="section-tag">// Selected Work</span>
+        <h2 class="section-title">Project Case Studies</h2>
+
+        <div class="project-card" data-aos="fade-up">
+            <div class="project-img">
+<div class="scroll-gallery">
+        <img src="images/cyberveil-screenshot-1.png" alt="Dashboard Home">
+        <img src="images/cyberveil-screenshot-2.png" alt="Dashboard Home">
+        <img src="images/cyberveil-screenshot-3.png" alt="Dashboard Home">
+        <img src="images/cyberveil-screenshot-4.png" alt="Dashboard Home">
+        <img src="images/cyberveil-screenshot-5.png" alt="Dashboard Home">
+        <img src="images/cyberveil-screenshot-6.png" alt="Dashboard Home">
+        <img src="images/cyberveil-screenshot-7.png" alt="Dashboard Home">
+        <img src="images/cyberveil-screenshot-8.png" alt="Dashboard Home">
+
+</div>
+            </div>
+            <div class="project-info">
+                <div style="margin-bottom: 1.5rem;">
+                    <span class="tech-badge">Python</span>
+                    <span class="tech-badge">Django</span>
+                    <span class="tech-badge">Basic anomaly detection logic (Python)</span>
+                    <span class="tech-badge">HTML5</span>
+                    <span class="tech-badge">CSS</span>
+                    <span class="tech-badge">JavaScript</span>
+                    <span class="tech-badge">Bootstrap 5</span>
+                    <span class="tech-badge">SQLite</span>
+                </div>
+                <h3 style="font-size: 2rem; margin-bottom: 1rem;">Cyber Camouflage (CyberVeil)</h3>
+                <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+Developed a web-based cybersecurity prototype that uses behaviour monitoring and deception techniques to identify suspicious activity and protect sensitive data through decoy resources.
+                </p>
+                <a href="https://github.com/Silpakjoy24/CyberCamouflage" target="_blank" style="color: var(--accent); font-weight: 700; text-decoration: none; display: flex; align-items: center; gap: 0.5rem;">
+                    View Source Code <span style="font-size: 1.2rem;">→</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="project-card" data-aos="fade-up">
+            <div class="project-img">
+<div class="scroll-gallery">
+        <img src="images/Task-maneger-1.png" alt="Dashboard Home">
+        <img src="images/Task-maneger-2.png" alt="Dashboard Home">
+        <img src="images/Task-maneger-3.png" alt="Dashboard Home">
+
+</div>
+            </div>
+            <div class="project-info">
+                <div style="margin-bottom: 1.5rem;">
+                    <span class="tech-badge">HTML5</span>
+                    <span class="tech-badge">CSS</span>
+                    <span class="tech-badge">JavaScript</span>
+                    <span class="tech-badge">Python</span>
+                    <span class="tech-badge">Django</span>
+                    <span class="tech-badge">Bootstrap 5</span>
+                    <span class="tech-badge">Chart.js</span>
+                </div>
+                <h3 style="font-size: 2rem; margin-bottom: 1rem;">Task Management System</h3>
+                <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+Developed a Django-based productivity dashboard featuring real-time data visualization via Chart.js and a responsive Bootstrap interface. The system automates task prioritization through a dynamic categorization engine and includes a dual-theme UI to enhance user accessibility and workflow management.                </p>
+            </p>
+                <a href="https://github.com/Silpakjoy24/task-manager" target="_blank" style="color: var(--accent); font-weight: 700; text-decoration: none; display: flex; align-items: center; gap: 0.5rem;">
+                    View Source Code <span style="font-size: 1.2rem;">→</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="project-card" data-aos="fade-up">
+            <div class="project-img">
+<div class="scroll-gallery">
+        <img src="images/Chat-app-1.png" alt="Dashboard Home">
+        <img src="images/Chat-app-2.png" alt="Dashboard Home">
+        <img src="images/Chat-app-3.png" alt="Dashboard Home">
+
+</div>            </div>
+            <div class="project-info">
+                <div style="margin-bottom: 1.5rem;">
+                    <span class="tech-badge">HTML5</span>
+                    <span class="tech-badge">CSS</span>
+                    <span class="tech-badge">JavaScript</span>
+                    <span class="tech-badge">Python</span>
+                    <span class="tech-badge">Django</span>
+                    <span class="tech-badge">Bootstrap 5</span>
+                </div>
+                <h3 style="font-size: 2rem; margin-bottom: 1rem;">Modern System Interfaces</h3>
+                <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+Developed a real-time chat application utilizing a Django backend and a modern glassmorphism frontend. The platform features an animated gradient UI, secure user authentication, and a dynamic search system, prioritizing seamless user interaction through automated scroll-to-bottom logic and responsive message layouts.                </p>
+                <a href="https://github.com/Silpakjoy24/Chat_app" target="_blank" style="color: var(--accent); font-weight: 700; text-decoration: none; display: flex; align-items: center; gap: 0.5rem;">
+                    View Source Code <span style="font-size: 1.2rem;">→</span>
+                </a>
+            </div>
+        </div>
+
+
+    </section>
+
+    <section id="skills">
+    <span class="section-tag">// My Stack</span>
+    <h2 class="section-title">Skills & Technologies</h2>
+
+    <div class="skills-grid">
+
+        <div class="skill-card">
+            <h3>Languages</h3>
+            <p>Python, Java, C </p>
+        </div>
+
+        <div class="skill-card">
+            <h3>Web Technologies</h3>
+            <p>HTML5, CSS3, JavaScript</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>Database</h3>
+            <p>MySQL</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>Frameworks & Libraries</h3>
+            <p>Django, Bootstrap 5, Chart.js</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>Tools & Platforms</h3>
+            <p>Git, GitHub, VS Code, PyCharm</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>Concepts</h3>
+            <p>REST APIs, Authentication, CRUD Operations, Responsive Design, Data Structures, Object-Oriented Programming (OOP)</p>
+        </div>
+
+
+        <div class="skill-card">
+    <h3>System Design & Modeling</h3>
+    <p>Data Flow Diagrams (DFD), Entity Relationship (ER) Diagrams, System Architecture Design</p>
+</div>
+
+        <div class="skill-card">
+            <h3>Testing</h3>
+            <p>Manual Testing, Functional Testing </p>
+        </div>
+
+        <div class="skill-card">
+            <h3>Soft Skills</h3>
+            <p>Analytical problem-solving, Effective communication, Team collaboration </p>
+        </div>
+
+    </div>
+</section>
+
+  <section id="contact" style="text-align: center; padding-bottom: 150px;">
+    <div data-aos="zoom-in" style="background: var(--accent-soft); padding: 5rem 2rem; border-radius: 24px;">
+
+        <span class="section-tag">// Contact</span>
+        <h2 class="section-title" style="margin-bottom: 1.5rem;">Get In Touch</h2>
+
+        <p style="color: var(--text-secondary); margin-bottom: 2.5rem; max-width: 500px; margin-left: auto; margin-right: auto;">
+            I am open to entry-level opportunities in software development. Feel free to reach out.
+        </p>
+
+        <!-- Contact Info -->
+        <div class="contact-info">
+
+            <p>
+                <i class="fas fa-envelope"></i>
+                <a href="mailto:silpakjoy21@gmail.com">silpakjoy21@gmail.com</a>
+            </p>
+
+            <p>
+                <i class="fas fa-phone"></i>
+                <a href="tel:+917306474291">+91 7306474291</a>
+            </p>
+
+            <p>
+                <i class="fab fa-linkedin"></i>
+                <a href="https://www.linkedin.com/in/silpa-k-joy-465986227/" target="_blank">
+                    linkedin.com/in/silpa-k-joy/
+                </a>
+            </p>
+
+        </div>
+
+        <!-- Button -->
+        <div style="margin-top: 2rem;">
+            <a href="mailto:silpakjoy21@gmail.com" class="btn">Send Email</a>
+        </div>
+
+    </div>
+</section>
+    <!--<footer style="padding: 3rem 10%; border-top: 1px solid var(&#45;&#45;border); display: flex; justify-content: space-between; align-items: center;">-->
+        <!--<p style="font-weight: 800; letter-spacing: -1px;">SILPA.</p>-->
+        <!--<p style="color: var(&#45;&#45;text-secondary); font-size: 0.9rem;">© 2026 Crafted with precision.</p>-->
+    <!--</footer>-->
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 900, once: true, offset: 100 });
+    </script>
+</body>
+</html>
